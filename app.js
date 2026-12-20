@@ -418,63 +418,89 @@
   const html = document.documentElement;
   const $ = (id) => document.getElementById(id);
 
-  // Earth Horizon Image Loader (.jpg -> .png -> CSS fallback)
-  const earthState = {
-    dark: { status: 'idle', el: $('earthImgDark'), sources: ['assets/earth-dark.jpg', 'assets/earth-dark.png'] },
-    light: { status: 'idle', el: $('earthImgLight'), sources: ['assets/earth-light.jpg', 'assets/earth-light.png'] }
-  };
+  // Hero Media Pipeline (idempotent single-shot .jpg -> .png fallback + CSS fallback)
+  const heroSectionEl = document.querySelector('.hero');
+  const heroEarthEl = $('heroEarth');
+  const heroMediaEls = Array.from(document.querySelectorAll('.hero-media'));
+  let heroInView = true;
 
-  function syncEarthDisplay() {
-    const stage = $('earthStage');
-    const active = earthState[theme];
-    const inactive = earthState[theme === 'dark' ? 'light' : 'dark'];
-
-    if (inactive.el) {
-      inactive.el.classList.remove('is-active');
-      inactive.el.hidden = true;
-    }
-
-    if (active.el && active.status === 'loaded') {
-      active.el.hidden = false;
-      requestAnimationFrame(() => active.el.classList.add('is-active'));
-      stage.classList.add('has-active-img');
-    } else {
-      stage.classList.remove('has-active-img');
-      if (active.el && active.status === 'fallback') {
-        active.el.hidden = true;
-      }
-    }
+  function getActiveHeroMedia() {
+    return heroMediaEls.find((el) => el.dataset.themeMedia === theme) || null;
   }
 
-  function loadThemeEarth(targetTheme) {
-    const entry = earthState[targetTheme];
-    if (!entry || !entry.el || entry.status !== 'idle') {
-      syncEarthDisplay();
+  function updateHeroParallax() {
+    const active = getActiveHeroMedia();
+    if (!active) return;
+
+    if (prefersReducedMotion || !heroInView) {
+      if (prefersReducedMotion) active.style.setProperty('--hero-parallax', '0px');
       return;
     }
 
-    let attempt = 0;
-    entry.status = 'loading';
+    const scrollTop = window.scrollY;
+    const shift = Math.min(96, Math.round(scrollTop * 0.14));
+    active.style.setProperty('--hero-parallax', `${shift}px`);
+  }
 
-    const tryNext = () => {
-      if (attempt >= entry.sources.length) {
-        entry.status = 'fallback';
-        entry.el.hidden = true;
-        entry.el.classList.remove('is-active');
-        if (theme === targetTheme) syncEarthDisplay();
-        return;
+  function syncHeroMediaState() {
+    if (!heroEarthEl) return;
+    const active = getActiveHeroMedia();
+
+    heroMediaEls.forEach((el) => {
+      if (el !== active) {
+        el.style.setProperty('--hero-parallax', '0px');
       }
-      entry.el.hidden = false;
-      entry.el.src = entry.sources[attempt++];
-    };
-
-    entry.el.addEventListener('load', () => {
-      entry.status = 'loaded';
-      if (theme === targetTheme) syncEarthDisplay();
     });
 
-    entry.el.addEventListener('error', tryNext);
-    tryNext();
+    const showFallback = !active || active.dataset.loadFailed === 'true';
+    heroEarthEl.classList.toggle('is-fallback', showFallback);
+    updateHeroParallax();
+  }
+
+  function handleHeroMediaLoad(img) {
+    delete img.dataset.loadFailed;
+    img.dataset.loaded = 'true';
+    syncHeroMediaState();
+  }
+
+  function handleHeroMediaError(img) {
+    const fallbackSrc = img.dataset.fallbackSrc;
+    if (fallbackSrc && img.dataset.fallbackApplied !== 'true') {
+      img.dataset.fallbackApplied = 'true';
+      img.src = fallbackSrc;
+      return;
+    }
+    delete img.dataset.loaded;
+    img.dataset.loadFailed = 'true';
+    syncHeroMediaState();
+  }
+
+  function initHeroMedia() {
+    heroMediaEls.forEach((img) => {
+      if (img.dataset.mediaBound === 'true') return;
+      img.dataset.mediaBound = 'true';
+
+      img.addEventListener('load', () => handleHeroMediaLoad(img));
+      img.addEventListener('error', () => handleHeroMediaError(img));
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) handleHeroMediaLoad(img);
+        else handleHeroMediaError(img);
+      }
+    });
+
+    if (heroSectionEl && 'IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          heroInView = entries[0].isIntersecting;
+          if (heroInView) updateHeroParallax();
+        },
+        { threshold: 0 }
+      );
+      heroObserver.observe(heroSectionEl);
+    }
+
+    syncHeroMediaState();
   }
 
   // Toast Helper
@@ -498,7 +524,7 @@
     localStorage.setItem('omr_theme', theme);
     const dict = UI_TEXT[lang];
     $('themeToggle').setAttribute('aria-label', theme === 'dark' ? dict.ariaThemeToLight : dict.ariaThemeToDark);
-    loadThemeEarth(theme);
+    syncHeroMediaState();
   }
 
   // Render Functions
@@ -847,11 +873,10 @@
     }
   }
 
-  // Scroll Progress, Earth Parallax & Scroll Reveals
+  // Scroll Progress, Active Hero Parallax & Scroll Reveals
   function setupScrollEffects() {
     let ticking = false;
     const progressEl = $('scrollProgress');
-    const parallaxEl = $('earthParallax');
 
     const updateScroll = () => {
       const scrollTop = window.scrollY;
@@ -859,9 +884,7 @@
       const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
       progressEl.style.width = `${pct}%`;
 
-      if (!prefersReducedMotion && parallaxEl && scrollTop < window.innerHeight * 1.15) {
-        parallaxEl.style.transform = `translate3d(0, ${Math.round(scrollTop * 0.14)}px, 0)`;
-      }
+      updateHeroParallax();
       ticking = false;
     };
 
@@ -1008,6 +1031,7 @@
   }
 
   // Initialize
+  initHeroMedia();
   applyTheme(theme);
   applyLanguage(lang);
   bindEvents();

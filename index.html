@@ -149,9 +149,32 @@
         </div>
       </div>
 
-      <!-- Single Earth Horizon Image -->
-      <div class="hero-earth" id="earthStage" aria-hidden="true">
-        <img src="assets/earth.jpg" alt="" class="earth-img" decoding="async" />
+      <!-- Dual-Theme Hero Horizon / Black Hole Media -->
+      <div class="hero-earth" id="heroEarth" aria-hidden="true">
+        <div class="hero-media-fallback" aria-hidden="true">
+          <div class="fallback-aura"></div>
+          <div class="fallback-orb"></div>
+        </div>
+        <img
+          src="assets/earth-dark.jpg"
+          alt=""
+          aria-hidden="true"
+          class="hero-media earth-dark"
+          data-theme-media="dark"
+          data-fallback-src="assets/earth-dark.png"
+          loading="eager"
+          decoding="async"
+        />
+        <img
+          src="assets/blackhole-light.jpg"
+          alt=""
+          aria-hidden="true"
+          class="hero-media blackhole-light"
+          data-theme-media="light"
+          data-fallback-src="assets/blackhole-light.png"
+          loading="eager"
+          decoding="async"
+        />
         <div class="earth-bottom-fade"></div>
       </div>
     </section>

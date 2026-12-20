@@ -147,6 +147,11 @@ html[lang="en"] {
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 12px);
@@ -158,7 +163,6 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.35s ease, color 0.35s ease;
@@ -613,7 +617,7 @@ html[lang="fa"] .hero-title {
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* Hero Earth Horizon (Single Real Image: assets/earth.jpg) */
+/* Hero Earth / Black Hole Dual-Theme Media Pipeline */
 .hero-earth {
   position: absolute;
   inset-inline: 0;
@@ -627,63 +631,171 @@ html[lang="fa"] .hero-title {
   align-items: flex-end;
 }
 
-.earth-img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-width: 900px;
-  max-width: 1850px;
+.hero-media {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(var(--hero-parallax, 0px));
+  pointer-events: none;
+  user-select: none;
+  max-width: none;
   height: auto;
-  object-fit: cover;
-  object-position: bottom center;
   display: block;
-  transition: filter 0.45s ease, opacity 0.45s ease;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.6) 28%, #000 52%);
-  mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.6) 28%, #000 52%);
+  z-index: 1;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-/* Dark Mode: vivid Earth horizon blending seamlessly into #05070B */
-html[data-theme="dark"] .earth-img {
-  mix-blend-mode: screen;
-  filter: none;
+.hero-media[data-load-failed="true"] {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Dark Mode: vivid Earth horizon blended into #05070B */
+html[data-theme="dark"] .earth-dark {
   opacity: 1;
+  visibility: visible;
+  mix-blend-mode: screen;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.55) 26%, #000 50%, #000 92%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.55) 26%, #000 50%, #000 92%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
-/* Light Mode: dramatic Black Hole / Eclipse effect on pure #FFFFFF */
-html[data-theme="light"] .hero-earth::after {
-  content: '';
+html[data-theme="dark"] .blackhole-light {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Light Mode: isolated monochrome black hole blended onto pure #FFFFFF */
+html[data-theme="light"] .blackhole-light {
+  opacity: 1;
+  visibility: visible;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 64% 66% at 50% 62%, #000 44%, rgba(0, 0, 0, 0.7) 64%, transparent 90%);
+  mask-image: radial-gradient(ellipse 64% 66% at 50% 62%, #000 44%, rgba(0, 0, 0, 0.7) 64%, transparent 90%);
+}
+
+html[data-theme="light"] .earth-dark {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Theme-matched subtle CSS horizon / void fallback (shown ONLY when active image fails) */
+.hero-media-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.hero-earth.is-fallback .hero-media-fallback {
+  opacity: 1;
+  visibility: visible;
+}
+
+.fallback-aura {
   position: absolute;
   left: 50%;
-  bottom: -140px;
+  bottom: -40px;
   transform: translateX(-50%);
-  width: min(115vw, 1360px);
-  height: 360px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 65%,
-    rgba(0, 0, 0, 0.32) 0%,
-    rgba(10, 10, 10, 0.14) 38%,
-    rgba(255, 255, 255, 0) 72%
-  );
+  width: min(125vw, 1520px);
+  height: clamp(220px, 38vh, 400px);
+  background: var(--sphere-aura);
   pointer-events: none;
-  z-index: 0;
 }
 
-html[data-theme="light"] .earth-img {
-  filter: grayscale(100%) invert(1) contrast(1.45) brightness(0.92);
-  mix-blend-mode: multiply;
-  opacity: 0.96;
+.fallback-orb {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * max(112vw, 980px) + clamp(130px, 22vh, 230px));
+  transform: translateX(-50%);
+  width: max(130vw, 1120px);
+  height: max(130vw, 1120px);
+  border-radius: 50%;
+  background: var(--sphere-core);
+  border-top: 2px solid var(--sphere-rim-mid);
+  box-shadow: 0 -2px 24px var(--sphere-rim);
+}
+
+html[data-theme="light"] .fallback-orb {
+  background: radial-gradient(circle at 50% 5%, #262626 0%, #0A0A0A 22%, #050505 56%, #000000 100%);
+  border-top: 1.5px solid rgba(15, 23, 42, 0.35);
+  box-shadow: 0 -10px 38px rgba(15, 23, 42, 0.16);
 }
 
 .earth-bottom-fade {
   position: absolute;
   bottom: 0;
-  left: 0;
-  right: 0;
-  height: 92px;
+  inset-inline: 0;
+  height: clamp(64px, 11vh, 108px);
   background: linear-gradient(to bottom, transparent 0%, var(--earth-fade-end) 100%);
   pointer-events: none;
   z-index: 3;
+}
+
+/* Hero Media Responsive Breakpoints */
+@media (min-width: 1200px) {
+  .earth-dark {
+    width: clamp(1100px, 100vw, 1920px);
+  }
+
+  .blackhole-light {
+    width: min(88vw, 1120px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .earth-dark,
+  .blackhole-light {
+    object-fit: cover;
+    object-position: bottom center;
+  }
+
+  .earth-dark {
+    width: clamp(920px, 118vw, 1440px);
+  }
+
+  .blackhole-light {
+    width: min(98vw, 920px);
+  }
+}
+
+@media (max-width: 767px) {
+  .earth-dark {
+    width: max(155vw, 760px);
+    bottom: -24px;
+    object-fit: cover;
+    object-position: bottom center;
+  }
+
+  html[data-theme="dark"] .earth-dark {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.4) 36%, #000 62%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 10%, rgba(0, 0, 0, 0.4) 36%, #000 62%, #000 94%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+
+  .blackhole-light {
+    width: min(122vw, 560px);
+    object-fit: cover;
+    object-position: bottom center;
+  }
+
+  html[data-theme="light"] .blackhole-light {
+    -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 66%, #000 36%, rgba(0, 0, 0, 0.55) 60%, transparent 88%);
+    mask-image: radial-gradient(ellipse 68% 60% at 50% 66%, #000 36%, rgba(0, 0, 0, 0.55) 60%, transparent 88%);
+  }
 }
 
 /* Shared Section Layout */
@@ -1974,6 +2086,14 @@ html[data-theme="dark"] .switch-btn[aria-checked="true"] .switch-thumb {
     transform: none;
     transition: none;
   }
+  .hero-media {
+    --hero-parallax: 0px;
+    transform: translateX(-50%) translateY(0px);
+    transition: opacity 0.1s linear, visibility 0.1s linear;
+  }
+  .hero-media-fallback {
+    transition: none;
+  }
   .waveform.playing span {
     animation: none;
   }
@@ -2040,10 +2160,6 @@ html[data-theme="dark"] .switch-btn[aria-checked="true"] .switch-thumb {
 
   .hero-actions .btn {
     width: 100%;
-  }
-
-  .earth-stage {
-    height: 250px;
   }
 
   .catalog-toolbar {
