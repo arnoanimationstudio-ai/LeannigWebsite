@@ -416,33 +416,48 @@ html[data-theme="light"] .icon-sun { color: #0A0A0A; }
   background: var(--surface);
 }
 
-/* Earth Horizon Canvas */
-.earth-stage {
+/* Hero Backdrop Media */
+.hero-earth {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  width: 100%;
   height: 100%;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
-  will-change: transform;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
-.earth-canvas {
-  display: block;
+.hero-media {
   width: 100%;
-  height: 100%;
+  min-width: 820px;
+  max-width: 1750px;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
 }
 
-.earth-bottom-fade {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 18%;
-  z-index: 2;
-  background: var(--earth-fade-bottom);
-  pointer-events: none;
+html[data-theme="dark"] .earth-dark {
+  display: block;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.6) 28%, #000 52%);
+  mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.6) 28%, #000 52%);
+}
+
+html[data-theme="dark"] .blackhole-light {
+  display: none;
+}
+
+html[data-theme="light"] .blackhole-light {
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .earth-dark {
+  display: none;
 }
 
 /* Generic Sections */
