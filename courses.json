@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ai-python-foundations",
+    "category": "ai",
+    "categoryLabel": { "fa": "هوش مصنوعی و ML", "en": "AI & ML" },
+    "level": { "fa": "مقدماتی تا متوسط", "en": "Beginner to Mid" },
+    "duration": { "fa": "۱۴ ساعت", "en": "14h" },
+    "lessons": { "fa": "۳۶ درس", "en": "36 lessons" },
+    "dubStatus": { "fa": "دوبله کامل + دوزبانه", "en": "Full AI Dub + Dual Sub" },
+    "gradient": "linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 55%, #0f172a 100%)",
+    "title": {
+      "fa": "مبانی هوش مصنوعی و یادگیری ماشین با پایتون",
+      "en": "AI & Machine Learning Foundations with Python"
+    },
+    "desc": {
+      "fa": "از صفر تا ساخت مدل‌های واقعی با NumPy، Pandas و Scikit-Learn به همراه پروژه‌های عملی و دوبله تخصصی فارسی.",
+      "en": "Go from zero to building real ML models with NumPy, Pandas, and Scikit-Learn through hands-on projects."
+    },
+    "sampleSubFa": "«در این فصل یاد می‌گیریم چطور داده‌ها را تمیز کنیم و اولین مدل رگرسیون خود را روی داده واقعی آموزش دهیم.»",
+    "sampleSubEn": "\"In this chapter, we'll learn how to clean raw datasets and train our first regression model on real-world data.\""
+  },
+  {
+    "id": "llm-apps-engineering",
+    "category": "ai",
+    "categoryLabel": { "fa": "هوش مصنوعی و ML", "en": "AI & ML" },
+    "level": { "fa": "متوسط", "en": "Intermediate" },
+    "duration": { "fa": "۱۱ ساعت", "en": "11h" },
+    "lessons": { "fa": "۲۸ درس", "en": "28 lessons" },
+    "dubStatus": { "fa": "دوبله کامل + دوزبانه", "en": "Full AI Dub + Dual Sub" },
+    "gradient": "linear-gradient(135deg, #10b981 0%, #0f766e 50%, #082f49 100%)",
+    "title": {
+      "fa": "مهندسی اپلیکیشن‌های LLM و RAG در عمل",
+      "en": "Practical LLM Apps & RAG Engineering"
+    },
+    "desc": {
+      "fa": "طراحی چت‌بات‌های دقیق، جستجوی معنایی، پرامپت‌نویسی حرفه‌ای و استقرار امن سرویس‌های هوش مصنوعی.",
+      "en": "Build reliable AI assistants with semantic search, structured outputs, prompt engineering, and production deployment."
+    },
+    "sampleSubFa": "«برای کاهش خطای مدل، ابتدا اسناد مرتبط را با جستجوی برداری بازیابی می‌کنیم و سپس پاسخ را تولید می‌کنیم.»",
+    "sampleSubEn": "\"To reduce hallucinations, we first retrieve relevant chunks via vector search before generating the final answer.\""
+  },
+  {
+    "id": "modern-backend-apis",
+    "category": "code",
+    "categoryLabel": { "fa": "برنامه‌نویسی و بک‌اند", "en": "Programming & Backend" },
+    "level": { "fa": "متوسط", "en": "Intermediate" },
+    "duration": { "fa": "۱۶ ساعت", "en": "16h" },
+    "lessons": { "fa": "۴۲ درس", "en": "42 lessons" },
+    "dubStatus": { "fa": "زیرنویس دوزبانه + دمو دوبله", "en": "Dual Sub + Dub Demo" },
+    "gradient": "linear-gradient(135deg, #6366f1 0%, #3730a3 55%, #0f172a 100%)",
+    "title": {
+      "fa": "طراحی APIهای مدرن و بک‌اند مقیاس‌پذیر",
+      "en": "Modern API Design & Scalable Backend"
+    },
+    "desc": {
+      "fa": "معماری REST، احراز هویت امن، کشینگ و بهترین روش‌های استقرار سرویس‌های پرسرعت سمت سرور.",
+      "en": "Master REST architecture, secure authentication, caching strategies, and deploying fast server-side APIs."
+    },
+    "sampleSubFa": "«یک API خوب فقط کار نمی‌کند؛ باید قابل پیش‌بینی، مستند، سریع و در برابر خطا مقاوم باشد.»",
+    "sampleSubEn": "\"A great API doesn't just work—it is predictable, well-documented, fast, and resilient to edge-case failures.\""
+  },
+  {
+    "id": "sql-analytics-mastery",
+    "category": "data",
+    "categoryLabel": { "fa": "داده و SQL", "en": "Data & SQL" },
+    "level": { "fa": "مقدماتی", "en": "Beginner" },
+    "duration": { "fa": "۹ ساعت", "en": "9h" },
+    "lessons": { "fa": "۲۴ درس", "en": "24 lessons" },
+    "dubStatus": { "fa": "دوبله کامل + دوزبانه", "en": "Full AI Dub + Dual Sub" },
+    "gradient": "linear-gradient(135deg, #06b6d4 0%, #0369a1 55%, #0b1120 100%)",
+    "title": {
+      "fa": "تحلیل داده و تسلط بر SQL در پروژه‌های واقعی",
+      "en": "SQL & Data Analytics for Real Projects"
+    },
+    "desc": {
+      "fa": "یادگیری کوئری‌های تحلیلی، Window Functions، بهینه‌سازی ایندکس و استخراج گزارش‌های مدیریتی.",
+      "en": "Write clean analytical queries, master window functions, tune indexes, and turn raw tables into insights."
+    },
+    "sampleSubFa": "«با Window Functions می‌توانیم بدون از دست دادن جزئیات هر ردیف، مجموع تجمعی و رتبه‌بندی را محاسبه کنیم.»",
+    "sampleSubEn": "\"With window functions, we can compute running totals and rankings without collapsing individual rows.\""
+  },
+  {
+    "id": "web-performance-js",
+    "category": "code",
+    "categoryLabel": { "fa": "برنامه‌نویسی و بک‌اند", "en": "Programming & Backend" },
+    "level": { "fa": "متوسط تا پیشرفته", "en": "Mid to Advanced" },
+    "duration": { "fa": "۱۰ ساعت", "en": "10h" },
+    "lessons": { "fa": "۲۶ درس", "en": "26 lessons" },
+    "dubStatus": { "fa": "زیرنویس دوزبانه", "en": "Dual Subtitles" },
+    "gradient": "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #0f172a 100%)",
+    "title": {
+      "fa": "جاوااسکریپت مدرن و بهینه‌سازی سرعت وب",
+      "en": "Modern JavaScript & Web Performance"
+    },
+    "desc": {
+      "fa": "درک عمیق Event Loop، کاهش زمان بارگذاری و ساخت رابط‌های کاربری سبک، سریع و واکنش‌گرا.",
+      "en": "Deep dive into the event loop, Core Web Vitals, and crafting lightweight, instantaneous web interfaces."
+    },
+    "sampleSubFa": "«هر میلی‌ثانیه تاخیر در رندر اولیه مستقیماً روی تجربه کاربری و نرخ تبدیل محصول تاثیر می‌گذارد.»",
+    "sampleSubEn": "\"Every millisecond of initial render delay directly impacts user experience and product conversion.\""
+  },
+  {
+    "id": "3d-interactive-design",
+    "category": "design",
+    "categoryLabel": { "fa": "سه‌بعدی و طراحی", "en": "3D & Design" },
+    "level": { "fa": "مقدماتی تا متوسط", "en": "Beginner to Mid" },
+    "duration": { "fa": "۱۲ ساعت", "en": "12h" },
+    "lessons": { "fa": "۳۰ درس", "en": "30 lessons" },
+    "dubStatus": { "fa": "دوبله کامل + دوزبانه", "en": "Full AI Dub + Dual Sub" },
+    "gradient": "linear-gradient(135deg, #8b5cf6 0%, #4c1d95 55%, #090d16 100%)",
+    "title": {
+      "fa": "طراحی سه‌بعدی و رابط‌های تعاملی برای وب",
+      "en": "3D Modeling & Interactive UI Design"
+    },
+    "desc": {
+      "fa": "مفاهیم نورپردازی، متریال‌سازی و ترکیب عناصر سه‌بعدی مینیمال با سیستم طراحی تمیز و مدرن.",
+      "en": "Explore lighting, materials, and blending minimal 3D elements into clean, modern digital interfaces."
+    },
+    "sampleSubFa": "«نورپردازی خوب می‌تواند ساده‌ترین فرم هندسی را به یک نقطه کانونی سینمایی و حرفه‌ای تبدیل کند.»",
+    "sampleSubEn": "\"Thoughtful lighting can transform the simplest geometric shape into a cinematic, professional focal point.\""
+  }
+]

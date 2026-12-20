@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O,MR — از بهترین‌های جهان، به زبان خودت یاد بگیر</title>
+  <meta name="description" content="O,MR پلتفرم آموزش آنلاین با دوبله و زیرنویس دوزبانه هوش مصنوعی. یادگیری برنامه‌نویسی، هوش مصنوعی، داده و طراحی از برترین دوره‌های جهان به زبان فارسی." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="O,MR — Learn from the World's Best, in Your Language" />
+  <meta property="og:description" content="آموزش‌های برتر جهان، با دوبله و زیرنویس هوش مصنوعی." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/earth-dark.jpg" />
+
+  <!-- Google Fonts: Vazirmatn (FA) & Inter (EN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!--
+  =========================================================
+  ANALYTICS & VERIFICATION PLACEHOLDER (Ready for MVP Launch)
+  =========================================================
+  1. Google Search Console Verification:
+     <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" />
+
+  2. Google Analytics 4 (GA4):
+     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+     <script>
+       window.dataLayer = window.dataLayer || [];
+       function gtag(){dataLayer.push(arguments);}
+       gtag('js', new Date());
+       gtag('config', 'G-XXXXXXXXXX');
+     </script>
+
+  3. Microsoft Clarity:
+     <script type="text/javascript">
+       (function(c,l,a,r,i,t,y){
+         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+       })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+     </script>
+  -->
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 1. Sticky Minimalist Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <a href="#top" class="brand" aria-label="O,MR Home">
+        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8" />
+          <ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-32 14 14)" stroke="url(#omrOrbit)" stroke-width="1.8" />
+          <circle cx="14" cy="14" r="2.2" fill="url(#omrOrbit)" />
+          <defs>
+            <linearGradient id="omrOrbit" x1="2" y1="6" x2="26" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" />
+              <stop offset="1" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-text">O,MR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#courses" data-i18n="navCourses">دوره‌ها</a>
+        <a href="#dubbing" data-i18n="navDubbing">دوبله هوشمند</a>
+        <a href="#roadmaps" data-i18n="navRoadmaps">مسیرهای یادگیری</a>
+        <a href="#pricing" data-i18n="navPricing">تعرفه‌ها</a>
+        <a href="#faq" data-i18n="navFaq">سوالات متداول</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+          <span class="lang-opt" data-lang="fa">FA</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+
+        <!-- Theme Toggle Pill -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="theme-thumb" aria-hidden="true"></span>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#waitlist" class="btn btn-primary btn-sm nav-cta" data-i18n="navCta">شروع یادگیری</a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#courses" data-i18n="navCourses">دوره‌ها</a>
+        <a href="#dubbing" data-i18n="navDubbing">دوبله هوشمند</a>
+        <a href="#roadmaps" data-i18n="navRoadmaps">مسیرهای یادگیری</a>
+        <a href="#pricing" data-i18n="navPricing">تعرفه‌ها</a>
+        <a href="#faq" data-i18n="navFaq">سوالات متداول</a>
+        <a href="#waitlist" class="btn btn-primary mobile-cta" data-i18n="navCta">شروع یادگیری</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Iconic Full-Viewport Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span data-i18n="heroBadge">نسخه اولیه MVP · دسترسی رایگان به دموها</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="heroTitle">از بهترین‌های جهان،<br />به زبان خودت یاد بگیر</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">آموزش‌های برتر جهان، با دوبله و زیرنویس هوش مصنوعی</p>
+
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary btn-lg" data-i18n="heroExplore">مشاهده دوره‌ها</a>
+          <button type="button" class="btn btn-secondary btn-lg" id="watchDemoBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <span data-i18n="heroDemo">تماشای دمو</span>
+          </button>
+        </div>
+
+        <div class="hero-pills" aria-label="Highlights">
+          <span class="pill" data-i18n="heroPill1">دوبله طبیعی هوش مصنوعی</span>
+          <span class="pill" data-i18n="heroPill2">زیرنویس دوزبانه تعاملی</span>
+          <span class="pill" data-i18n="heroPill3">پخش سبک و پرسرعت</span>
+        </div>
+      </div>
+
+      <!-- Earth Horizon Visual -->
+      <div class="earth-stage" id="earthStage" aria-hidden="true">
+        <div class="earth-atmosphere"></div>
+        <img class="earth-img earth-dark" id="earthDarkImg" src="assets/earth-dark.jpg" alt="" loading="eager" decoding="async" />
+        <img class="earth-img earth-light" id="earthLightImg" src="assets/earth-light.jpg" alt="" loading="eager" decoding="async" />
+        <div class="earth-css-fallback" id="earthFallback"></div>
+        <div class="earth-bottom-fade"></div>
+      </div>
+    </section>
+
+    <!-- 3. Key Metrics Strip -->
+    <section class="metrics section-alt">
+      <div class="container">
+        <div class="metrics-grid" id="metricsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive AI Dubbing & Dual-Subtitle Showcase -->
+    <section id="dubbing" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="dubKicker">تجربه یادگیری بدون مرز</span>
+          <h2 class="section-title" data-i18n="dubTitle">دوبله هوشمند و زیرنویس دوزبانه</h2>
+          <p class="section-desc" data-i18n="dubDesc">با یک کلیک بین دوبله فارسی طبیعی، زیرنویس دوزبانه همزمان و متن اصلی انگلیسی جابه‌جا شوید.</p>
+        </div>
+
+        <div class="dub-tabs" role="tablist" aria-label="Subtitle and dubbing modes">
+          <button class="dub-tab active" type="button" role="tab" aria-selected="true" data-mode="dual" data-i18n="dubTabDual">زیرنویس دوزبانه</button>
+          <button class="dub-tab" type="button" role="tab" aria-selected="false" data-mode="fa" data-i18n="dubTabFa">دوبله فارسی هوشمند</button>
+          <button class="dub-tab" type="button" role="tab" aria-selected="false" data-mode="en" data-i18n="dubTabEn">متن اصلی انگلیسی</button>
+        </div>
+
+        <div class="dub-showcase reveal">
+          <!-- Mock Video Player -->
+          <div class="player-card">
+            <div class="player-screen">
+              <div class="player-topbar">
+                <span class="live-chip">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span data-i18n="playerLesson">درس ۰۴ · شبکه‌های عصبی</span>
+                </span>
+                <span class="player-mode-badge" id="playerModeBadge">Dual Subtitles</span>
+              </div>
+
+              <div class="waveform" id="waveform" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="subtitle-overlay" id="subtitleOverlay">
+                <p class="sub-fa" id="activeSubFa"></p>
+                <p class="sub-en" id="activeSubEn"></p>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <button type="button" class="play-btn" id="simPlayBtn" aria-label="Play or pause preview">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
+              </button>
+              <div class="progress-wrap">
+                <div class="progress-track" id="playerTrack">
+                  <div class="progress-fill" id="playerProgress"></div>
+                </div>
+              </div>
+              <span class="player-time" id="playerTime">00:00 / 00:24</span>
+            </div>
+          </div>
+
+          <!-- Clickable Bilingual Transcript -->
+          <div class="transcript-card">
+            <h3 class="transcript-heading" data-i18n="transcriptTitle">متن همگام‌شده درس</h3>
+            <div class="transcript-list" id="transcriptList">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Pipeline -->
+        <div class="pipeline-strip reveal">
+          <div class="pipeline-step">
+            <span class="step-num">01</span>
+            <div>
+              <h4 data-i18n="pipe1Title">استخراج و رونویسی</h4>
+              <p data-i18n="pipe1Desc">تشخیص دقیق صدا و زمان‌بندی جملات اصلی</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">02</span>
+            <div>
+              <h4 data-i18n="pipe2Title">ترجمه و دوبله تخصصی</h4>
+              <p data-i18n="pipe2Desc">حفظ اصطلاحات فنی با صدای طبیعی هوش مصنوعی</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">03</span>
+            <div>
+              <h4 data-i18n="pipe3Title">همگام‌سازی و بازبینی</h4>
+              <p data-i18n="pipe3Desc">تنظیم زیرنویس دوزبانه و کنترل کیفیت نهایی</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Filterable Courses Catalog -->
+    <section id="courses" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="coursesKicker">کتابخانه آموزشی</span>
+          <h2 class="section-title" data-i18n="coursesTitle">دوره‌های برگزیده</h2>
+          <p class="section-desc" data-i18n="coursesDesc">دوره‌ها را بر اساس دسته‌بندی یا کلیدواژه جستجو کنید و پیش‌نمایش دوزبانه را ببینید.</p>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="filter-chips" id="filterChips" role="group" aria-label="Course categories">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="courseSearch" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در دوره‌ها..." aria-label="Search courses" />
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <!-- Populated from courses.json -->
+        </div>
+        <p class="empty-state" id="coursesEmpty" hidden data-i18n="coursesEmpty">دوره‌ای با این فیلتر یا عبارت پیدا نشد.</p>
+      </div>
+    </section>
+
+    <!-- 6. Learning Roadmaps -->
+    <section id="roadmaps" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="roadKicker">مسیر مشخص و هدفمند</span>
+          <h2 class="section-title" data-i18n="roadTitle">مسیرهای یادگیری</h2>
+          <p class="section-desc" data-i18n="roadDesc">به‌جای سردرگمی بین صدها ویدیو، قدم‌به‌قدم تا تسلط بر یک مهارت واقعی پیش بروید.</p>
+        </div>
+        <div class="roadmaps-grid" id="roadmapsGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Core Platform Features Grid -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="featKicker">چرا O,MR؟</span>
+          <h2 class="section-title" data-i18n="featTitle">طراحی‌شده برای یادگیری عمیق</h2>
+          <p class="section-desc" data-i18n="featDesc">همه ابزارهایی که برای درک سریع مفاهیم فنی و تمرین عملی نیاز دارید در یک محیط سبک.</p>
+        </div>
+        <div class="features-grid" id="featuresGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pricing Preview -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="priceKicker">تعرفه‌های شفاف</span>
+          <h2 class="section-title" data-i18n="priceTitle">طرح مناسب خودتان را انتخاب کنید</h2>
+          <p class="section-desc" data-i18n="priceDesc">در فاز اول، دموها و نمونه‌درس‌ها کاملاً رایگان است. پرداخت اعتباری و خرید تک‌دوره در فاز دوم فعال می‌شود.</p>
+        </div>
+
+        <div class="billing-toggle reveal">
+          <span class="bill-label" data-bill="monthly" data-i18n="billMonthly">ماهانه</span>
+          <button type="button" class="switch-btn" id="billingSwitch" role="switch" aria-checked="false" aria-label="Toggle annual billing">
+            <span class="switch-thumb"></span>
+          </button>
+          <span class="bill-label" data-bill="annual">
+            <span data-i18n="billAnnual">سالانه</span>
+            <span class="discount-badge" data-i18n="billDiscount">۲۰٪ تخفیف</span>
+          </span>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Early Learner Testimonials -->
+    <section id="testimonials" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="testKicker">نظر یادگیرندگان اولیه</span>
+          <h2 class="section-title" data-i18n="testTitle">تجربه کاربران نسخه آزمایشی</h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ Accordion -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <span class="section-kicker" data-i18n="faqKicker">پاسخ به سوالات رایج</span>
+          <h2 class="section-title" data-i18n="faqTitle">سوالات متداول</h2>
+        </div>
+        <div class="faq-list" id="faqList">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Waitlist / Course Request CTA -->
+    <section id="waitlist" class="section section-alt">
+      <div class="container">
+        <div class="waitlist-card reveal">
+          <div class="waitlist-copy">
+            <span class="section-kicker" data-i18n="waitKicker">دسترسی زودهنگام</span>
+            <h2 class="section-title" data-i18n="waitTitle">به لیست انتظار O,MR بپیوندید</h2>
+            <p class="section-desc" data-i18n="waitDesc">ایمیل یا آیدی تلگرام خود را ثبت کنید تا به‌محض انتشار دوره‌های جدید و نسخه کامل، به شما خبر دهیم.</p>
+          </div>
+
+          <form class="waitlist-form" id="waitlistForm" novalidate>
+            <div class="form-group">
+              <label for="waitlistContact" data-i18n="waitContactLabel">ایمیل یا آیدی تلگرام</label>
+              <input type="text" id="waitlistContact" name="contact" required data-i18n-placeholder="waitContactPh" placeholder="name@example.com یا @telegram_id" />
+            </div>
+            <div class="form-group">
+              <label for="waitlistTopic" data-i18n="waitTopicLabel">دوره یا موضوع پیشنهادی (اختیاری)</label>
+              <input type="text" id="waitlistTopic" name="topic" data-i18n-placeholder="waitTopicPh" placeholder="مثلاً: PyTorch، Docker یا Blender" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg waitlist-submit" data-i18n="waitSubmit">ثبت درخواست</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg class="brand-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8" />
+            <ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-32 14 14)" stroke="url(#omrOrbitFooter)" stroke-width="1.8" />
+            <circle cx="14" cy="14" r="2.2" fill="url(#omrOrbitFooter)" />
+            <defs>
+              <linearGradient id="omrOrbitFooter" x1="2" y1="6" x2="26" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-text">O,MR</span>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">آموزش‌های برتر جهان، با دوبله و زیرنویس هوش مصنوعی.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#courses" data-i18n="navCourses">دوره‌ها</a>
+        <a href="#dubbing" data-i18n="navDubbing">دوبله هوشمند</a>
+        <a href="#roadmaps" data-i18n="navRoadmaps">مسیرهای یادگیری</a>
+        <a href="#pricing" data-i18n="navPricing">تعرفه‌ها</a>
+        <a href="#faq" data-i18n="navFaq">سوالات متداول</a>
+      </div>
+
+      <div class="footer-community">
+        <button type="button" class="stub-link" data-stub="Telegram">Telegram</button>
+        <button type="button" class="stub-link" data-stub="YouTube">YouTube</button>
+        <a href="#top" class="back-top" data-i18n="backToTop">بازگشت به بالا ↑</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 O,MR</span>
+      <span data-i18n="footerCredit">طراحی و توسعه توسط تیم O,MR</span>
+    </div>
+  </footer>
+
+  <!-- Reusable Accessible Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="modal-category" id="modalCategory"></span>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-sub-block">
+        <div class="modal-sub-label" data-i18n="modalSubLabel">نمونه زیرنویس دوزبانه</div>
+        <p class="modal-sub-fa" id="modalSubFa"></p>
+        <p class="modal-sub-en" id="modalSubEn"></p>
+      </div>
+
+      <div class="modal-meta" id="modalMeta"></div>
+
+      <div class="modal-actions">
+        <a href="#waitlist" class="btn btn-primary" id="modalCtaBtn" data-i18n="modalCta">درخواست دسترسی</a>
+        <button type="button" class="btn btn-secondary" id="modalCloseSecondary" data-i18n="modalClose">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
