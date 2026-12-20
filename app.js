@@ -517,36 +517,14 @@
     }, 3200);
   }
 
-<<<<<<< HEAD
-  // One-time .jpg -> .png fallback for Hero backdrop images
-  function wireHeroMediaFallback() {
-    document.querySelectorAll('.hero-media').forEach((img) => {
-      img.addEventListener('error', () => {
-        if (img.dataset.fallbackTried === '1') {
-          img.style.visibility = 'hidden';
-          return;
-        }
-        img.dataset.fallbackTried = '1';
-        if (img.src.endsWith('.jpg')) {
-          img.src = img.src.replace(/\.jpg$/, '.png');
-        }
-      });
-    });
-  }
-
-=======
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
   // Theme
   function applyTheme(next) {
     theme = next;
     html.setAttribute('data-theme', theme);
     localStorage.setItem('omr_theme', theme);
-<<<<<<< HEAD
-=======
     const dict = UI_TEXT[lang];
     $('themeToggle').setAttribute('aria-label', theme === 'dark' ? dict.ariaThemeToLight : dict.ariaThemeToDark);
     syncHeroMediaState();
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
   }
 
   // Render Functions
@@ -895,12 +873,6 @@
     }
   }
 
-<<<<<<< HEAD
-  // Scroll Progress & Hero Media Parallax
-  function setupScrollEffects() {
-    let ticking = false;
-    const progressEl = $('scrollProgress');
-=======
   // Scroll Progress, Active Hero Parallax & Scroll Reveals
   function setupScrollEffects() {
     let ticking = false;
@@ -915,29 +887,11 @@
       updateHeroParallax();
       ticking = false;
     };
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
 
     window.addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
-<<<<<<< HEAD
-      window.requestAnimationFrame(() => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-        progressEl.style.width = `${pct}%`;
-
-        if (!prefersReducedMotion && scrollTop < window.innerHeight * 1.1) {
-          const activeMedia = document.querySelector(theme === 'dark' ? '.earth-dark' : '.blackhole-light');
-          if (activeMedia) {
-            activeMedia.style.transform = `translate3d(-50%, ${Math.round(scrollTop * 0.12)}px, 0)`;
-          }
-        }
-        ticking = false;
-      });
-=======
       window.requestAnimationFrame(updateScroll);
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
     }, { passive: true });
 
     updateScroll();
@@ -1077,11 +1031,7 @@
   }
 
   // Initialize
-<<<<<<< HEAD
-  wireHeroMediaFallback();
-=======
   initHeroMedia();
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
   applyTheme(theme);
   applyLanguage(lang);
   bindEvents();

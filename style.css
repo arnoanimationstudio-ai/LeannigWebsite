@@ -636,42 +636,6 @@ html[lang="fa"] .hero-title {
   position: absolute;
   bottom: 0;
   left: 50%;
-<<<<<<< HEAD
-  transform: translate3d(-50%, 0, 0);
-  max-width: none;
-  height: auto;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease, transform 0.25s ease-out;
-  will-change: transform;
-}
-
-.hero-bottom-fade {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 22%;
-  z-index: 2;
-  background: var(--earth-fade-bottom);
-  pointer-events: none;
-}
-
-/* Dark Mode: Earth Horizon */
-html[data-theme="dark"] .earth-dark {
-  opacity: 1;
-  visibility: visible;
-  width: 100%;
-  min-width: 1100px;
-  max-width: 1920px;
-  object-fit: cover;
-  object-position: bottom center;
-  mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.55) 28%, #000 54%);
-  mask-image: linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.55) 28%, #000 54%);
-=======
   transform: translateX(-50%) translateY(var(--hero-parallax, 0px));
   pointer-events: none;
   user-select: none;
@@ -702,7 +666,6 @@ html[data-theme="dark"] .earth-dark {
     linear-gradient(to bottom, transparent 4%, rgba(0, 0, 0, 0.55) 26%, #000 50%, #000 92%, transparent 100%),
     linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
   mask-composite: intersect;
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
 }
 
 html[data-theme="dark"] .blackhole-light {
@@ -710,18 +673,6 @@ html[data-theme="dark"] .blackhole-light {
   visibility: hidden;
 }
 
-<<<<<<< HEAD
-/* Light Mode: Monochrome Black Hole */
-html[data-theme="light"] .blackhole-light {
-  opacity: 1;
-  visibility: visible;
-  width: min(88vw, 1120px);
-  object-fit: contain;
-  object-position: bottom center;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 62%, #000 54%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 76% at 50% 62%, #000 54%, transparent 100%);
-=======
 /* Light Mode: isolated monochrome black hole blended onto pure #FFFFFF */
 html[data-theme="light"] .blackhole-light {
   opacity: 1;
@@ -729,48 +680,11 @@ html[data-theme="light"] .blackhole-light {
   mix-blend-mode: multiply;
   -webkit-mask-image: radial-gradient(ellipse 64% 66% at 50% 62%, #000 44%, rgba(0, 0, 0, 0.7) 64%, transparent 90%);
   mask-image: radial-gradient(ellipse 64% 66% at 50% 62%, #000 44%, rgba(0, 0, 0, 0.7) 64%, transparent 90%);
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
 }
 
 html[data-theme="light"] .earth-dark {
   opacity: 0;
   visibility: hidden;
-<<<<<<< HEAD
-}
-
-/* Tablet (768px - 1199px) */
-@media (max-width: 1199px) and (min-width: 768px) {
-  html[data-theme="dark"] .earth-dark {
-    width: 115%;
-    min-width: 820px;
-    object-fit: cover;
-    object-position: bottom center;
-  }
-  html[data-theme="light"] .blackhole-light {
-    width: min(92vw, 900px);
-    object-fit: cover;
-    object-position: bottom center;
-  }
-}
-
-/* Mobile (<= 767px) */
-@media (max-width: 767px) {
-  html[data-theme="dark"] .earth-dark {
-    width: 120%;
-    min-width: 520px;
-    transform: translate3d(-50%, 8%, 0) scale(1.22);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 8%, rgba(0, 0, 0, 0.4) 36%, #000 62%);
-    mask-image: linear-gradient(to bottom, transparent 8%, rgba(0, 0, 0, 0.4) 36%, #000 62%);
-  }
-  html[data-theme="light"] .blackhole-light {
-    width: 100%;
-    min-width: 360px;
-    transform: translate3d(-50%, 14%, 0) scale(1.15);
-    -webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 66%, #000 48%, transparent 100%);
-    mask-image: radial-gradient(ellipse 76% 74% at 50% 66%, #000 48%, transparent 100%);
-  }
-=======
->>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
 }
 
 /* Theme-matched subtle CSS horizon / void fallback (shown ONLY when active image fails) */
