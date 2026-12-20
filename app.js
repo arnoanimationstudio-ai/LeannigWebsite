@@ -1,8 +1,8 @@
 /* =========================================================
    O,MR Educational Platform — Vanilla JS Controller
-   Handles: Theme, FA/EN i18n, Earth Horizon fallback & parallax,
-   Interactive Dubbing Player, courses.json Catalog, Pricing,
-   FAQ Accordion, Waitlist (localStorage demo), Modal & Toasts
+   Handles: Theme, FA/EN i18n, Earth Horizon (.jpg -> .png -> CSS fallback)
+   with parallax, Interactive Dubbing Player, courses.json Catalog,
+   Pricing Toggle, FAQ Accordion, Waitlist (localStorage demo), Modal & Toasts
    ========================================================= */
 
 (() => {
@@ -20,11 +20,11 @@
       duration: { fa: '۱۴ ساعت', en: '14h' },
       lessons: { fa: '۳۶ درس', en: '36 lessons' },
       dubStatus: { fa: 'دوبله کامل + دوزبانه', en: 'Full AI Dub + Dual Sub' },
-      gradient: 'linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 55%, #0f172a 100%)',
+      gradient: 'linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 52%, #091529 100%)',
       title: { fa: 'مبانی هوش مصنوعی و یادگیری ماشین با پایتون', en: 'AI & Machine Learning Foundations with Python' },
-      desc: { fa: 'از صفر تا ساخت مدل‌های واقعی با NumPy، Pandas و Scikit-Learn به همراه پروژه‌های عملی و دوبله تخصصی فارسی.', en: 'Go from zero to building real ML models with NumPy, Pandas, and Scikit-Learn through hands-on projects.' },
+      desc: { fa: 'از صفر تا ساخت مدل‌های واقعی با NumPy، Pandas و Scikit-Learn همراه با پروژه‌های عملی و دوبله تخصصی فارسی.', en: 'Go from zero to building real ML models with NumPy, Pandas, and Scikit-Learn through hands-on projects.' },
       sampleSubFa: '«در این فصل یاد می‌گیریم چطور داده‌ها را تمیز کنیم و اولین مدل رگرسیون خود را روی داده واقعی آموزش دهیم.»',
-      sampleSubEn: '"In this chapter, we\'ll learn how to clean raw datasets and train our first regression model on real-world data."'
+      sampleSubEn: '"In this chapter, we\'ll clean raw datasets and train our first regression model on real-world data."'
     },
     {
       id: 'llm-apps-engineering',
@@ -34,10 +34,10 @@
       duration: { fa: '۱۱ ساعت', en: '11h' },
       lessons: { fa: '۲۸ درس', en: '28 lessons' },
       dubStatus: { fa: 'دوبله کامل + دوزبانه', en: 'Full AI Dub + Dual Sub' },
-      gradient: 'linear-gradient(135deg, #10b981 0%, #0f766e 50%, #082f49 100%)',
+      gradient: 'linear-gradient(135deg, #10b981 0%, #0f766e 48%, #072638 100%)',
       title: { fa: 'مهندسی اپلیکیشن‌های LLM و RAG در عمل', en: 'Practical LLM Apps & RAG Engineering' },
-      desc: { fa: 'طراحی چت‌بات‌های دقیق، جستجوی معنایی، پرامپت‌نویسی حرفه‌ای و استقرار امن سرویس‌های هوش مصنوعی.', en: 'Build reliable AI assistants with semantic search, structured outputs, prompt engineering, and production deployment.' },
-      sampleSubFa: '«برای کاهش خطای مدل، ابتدا اسناد مرتبط را با جستجوی برداری بازیابی می‌کنیم و سپس پاسخ را تولید می‌کنیم.»',
+      desc: { fa: 'طراحی دستیارهای دقیق، جستجوی معنایی، خروجی ساختاریافته، پرامپت‌نویسی حرفه‌ای و استقرار امن سرویس‌های هوش مصنوعی.', en: 'Build reliable AI assistants with semantic search, structured outputs, prompt engineering, and production deployment.' },
+      sampleSubFa: '«برای کاهش خطای مدل، ابتدا اسناد مرتبط را با جستجوی برداری بازیابی می‌کنیم و سپس پاسخ نهایی را تولید می‌کنیم.»',
       sampleSubEn: '"To reduce hallucinations, we first retrieve relevant chunks via vector search before generating the final answer."'
     },
     {
@@ -48,10 +48,10 @@
       duration: { fa: '۱۶ ساعت', en: '16h' },
       lessons: { fa: '۴۲ درس', en: '42 lessons' },
       dubStatus: { fa: 'زیرنویس دوزبانه + دمو دوبله', en: 'Dual Sub + Dub Demo' },
-      gradient: 'linear-gradient(135deg, #6366f1 0%, #3730a3 55%, #0f172a 100%)',
+      gradient: 'linear-gradient(135deg, #3b82f6 0%, #4338ca 55%, #0c1222 100%)',
       title: { fa: 'طراحی APIهای مدرن و بک‌اند مقیاس‌پذیر', en: 'Modern API Design & Scalable Backend' },
-      desc: { fa: 'معماری REST، احراز هویت امن، کشینگ و بهترین روش‌های استقرار سرویس‌های پرسرعت سمت سرور.', en: 'Master REST architecture, secure authentication, caching strategies, and deploying fast server-side APIs.' },
-      sampleSubFa: '«یک API خوب فقط کار نمی‌کند؛ باید قابل پیش‌بینی، مستند، سریع و در برابر خطا مقاوم باشد.»',
+      desc: { fa: 'معماری REST، احراز هویت امن، کشینگ، نرخ‌گذاری و بهترین روش‌های استقرار سرویس‌های پرسرعت سمت سرور.', en: 'Master REST architecture, secure authentication, caching, rate limiting, and deploying fast server-side APIs.' },
+      sampleSubFa: '«یک API خوب فقط کار نمی‌کند؛ باید قابل پیش‌بینی، مستند، سریع و در برابر خطاهای لبه‌ای مقاوم باشد.»',
       sampleSubEn: '"A great API doesn\'t just work—it is predictable, well-documented, fast, and resilient to edge-case failures."'
     },
     {
@@ -62,9 +62,9 @@
       duration: { fa: '۹ ساعت', en: '9h' },
       lessons: { fa: '۲۴ درس', en: '24 lessons' },
       dubStatus: { fa: 'دوبله کامل + دوزبانه', en: 'Full AI Dub + Dual Sub' },
-      gradient: 'linear-gradient(135deg, #06b6d4 0%, #0369a1 55%, #0b1120 100%)',
+      gradient: 'linear-gradient(135deg, #06b6d4 0%, #0369a1 54%, #08121f 100%)',
       title: { fa: 'تحلیل داده و تسلط بر SQL در پروژه‌های واقعی', en: 'SQL & Data Analytics for Real Projects' },
-      desc: { fa: 'یادگیری کوئری‌های تحلیلی، Window Functions، بهینه‌سازی ایندکس و استخراج گزارش‌های مدیریتی.', en: 'Write clean analytical queries, master window functions, tune indexes, and turn raw tables into insights.' },
+      desc: { fa: 'نوشتن کوئری‌های تحلیلی تمیز، Window Functions، بهینه‌سازی ایندکس و تبدیل داده‌های خام به گزارش‌های کاربردی.', en: 'Write clean analytical queries, master window functions, tune indexes, and turn raw tables into insights.' },
       sampleSubFa: '«با Window Functions می‌توانیم بدون از دست دادن جزئیات هر ردیف، مجموع تجمعی و رتبه‌بندی را محاسبه کنیم.»',
       sampleSubEn: '"With window functions, we can compute running totals and rankings without collapsing individual rows."'
     },
@@ -76,10 +76,10 @@
       duration: { fa: '۱۰ ساعت', en: '10h' },
       lessons: { fa: '۲۶ درس', en: '26 lessons' },
       dubStatus: { fa: 'زیرنویس دوزبانه', en: 'Dual Subtitles' },
-      gradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #0f172a 100%)',
+      gradient: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 45%, #0b1628 100%)',
       title: { fa: 'جاوااسکریپت مدرن و بهینه‌سازی سرعت وب', en: 'Modern JavaScript & Web Performance' },
-      desc: { fa: 'درک عمیق Event Loop، کاهش زمان بارگذاری و ساخت رابط‌های کاربری سبک، سریع و واکنش‌گرا.', en: 'Deep dive into the event loop, Core Web Vitals, and crafting lightweight, instantaneous web interfaces.' },
-      sampleSubFa: '«هر میلی‌ثانیه تاخیر در رندر اولیه مستقیماً روی تجربه کاربری و نرخ تبدیل محصول تاثیر می‌گذارد.»',
+      desc: { fa: 'درک عمیق Event Loop، شاخص‌های Core Web Vitals و ساخت رابط‌های کاربری سبک، پرسرعت و واکنش‌گرا.', en: 'Deep dive into the event loop, Core Web Vitals, and crafting lightweight, instantaneous web interfaces.' },
+      sampleSubFa: '«هر میلی‌ثانیه تاخیر در رندر اولیه مستقیماً روی تجربه کاربری و نرخ تبدیل محصول اثر می‌گذارد.»',
       sampleSubEn: '"Every millisecond of initial render delay directly impacts user experience and product conversion."'
     },
     {
@@ -90,15 +90,15 @@
       duration: { fa: '۱۲ ساعت', en: '12h' },
       lessons: { fa: '۳۰ درس', en: '30 lessons' },
       dubStatus: { fa: 'دوبله کامل + دوزبانه', en: 'Full AI Dub + Dual Sub' },
-      gradient: 'linear-gradient(135deg, #8b5cf6 0%, #4c1d95 55%, #090d16 100%)',
+      gradient: 'linear-gradient(135deg, #8b5cf6 0%, #4338ca 52%, #0a1020 100%)',
       title: { fa: 'طراحی سه‌بعدی و رابط‌های تعاملی برای وب', en: '3D Modeling & Interactive UI Design' },
-      desc: { fa: 'مفاهیم نورپردازی، متریال‌سازی و ترکیب عناصر سه‌بعدی مینیمال با سیستم طراحی تمیز و مدرن.', en: 'Explore lighting, materials, and blending minimal 3D elements into clean, modern digital interfaces.' },
-      sampleSubFa: '«نورپردازی خوب می‌تواند ساده‌ترین فرم هندسی را به یک نقطه کانونی سینمایی و حرفه‌ای تبدیل کند.»',
+      desc: { fa: 'اصول نورپردازی، متریال‌سازی و ترکیب هوشمند عناصر سه‌بعدی مینیمال با سیستم‌های طراحی تمیز و مدرن.', en: 'Explore lighting, materials, and blending minimal 3D elements into clean, modern digital interfaces.' },
+      sampleSubFa: '«نورپردازی دقیق می‌تواند ساده‌ترین فرم هندسی را به یک نقطه کانونی سینمایی و حرفه‌ای تبدیل کند.»',
       sampleSubEn: '"Thoughtful lighting can transform the simplest geometric shape into a cinematic, professional focal point."'
     }
   ];
 
-  // Editable launch placeholder metrics
+  // Editable launch placeholder metrics — replace with live figures as courses publish
   const METRICS = [
     { value: { fa: '+۱۲۰', en: '120+' }, label: { fa: 'ساعت آموزش منتخب (در صف انتشار)', en: 'Hours of curated content (planned)' } },
     { value: { fa: '۳ حالت', en: '3 Modes' }, label: { fa: 'دوبله، دوزبانه و زبان اصلی', en: 'AI dub, dual sub, and original' } },
@@ -235,10 +235,10 @@
     }
   ];
 
-  // Editable sample testimonials
+  // Editable sample testimonials — replace with verified learner quotes after beta
   const TESTIMONIALS = [
     {
-      initials: 'ام',
+      initials: { fa: 'ام', en: 'AM' },
       name: { fa: 'امیرحسین مرادی', en: 'Amirhossein Moradi' },
       role: { fa: 'توسعه‌دهنده پایتون', en: 'Python Developer' },
       quote: {
@@ -247,7 +247,7 @@
       }
     },
     {
-      initials: 'سح',
+      initials: { fa: 'سح', en: 'SH' },
       name: { fa: 'سارا حسینی', en: 'Sara Hosseini' },
       role: { fa: 'تحلیل‌گر داده', en: 'Data Analyst' },
       quote: {
@@ -256,7 +256,7 @@
       }
     },
     {
-      initials: 'پک',
+      initials: { fa: 'پک', en: 'PK' },
       name: { fa: 'پارسا کریمی', en: 'Parsa Karimi' },
       role: { fa: 'طراح محصول و سه‌بعدی', en: '3D & Product Designer' },
       quote: {
@@ -295,8 +295,17 @@
 
   const UI_TEXT = {
     fa: {
+      docTitle: 'O,MR — از بهترین‌های جهان، به زبان خودت یاد بگیر',
       navCourses: 'دوره‌ها', navDubbing: 'دوبله هوشمند', navRoadmaps: 'مسیرهای یادگیری',
       navPricing: 'تعرفه‌ها', navFaq: 'سوالات متداول', navCta: 'شروع یادگیری',
+      ariaLangToggle: 'تغییر زبان به انگلیسی',
+      ariaThemeToLight: 'تغییر پوسته به روشن', ariaThemeToDark: 'تغییر پوسته به تاریک',
+      ariaMenuOpen: 'باز کردن منو', ariaMenuClose: 'بستن منو',
+      ariaPlayPause: 'پخش یا توقف پیش‌نمایش',
+      ariaSeekBar: 'نوار زمان پیش‌نمایش',
+      ariaSearch: 'جستجو در دوره‌ها',
+      ariaBilling: 'تغییر به پرداخت سالانه',
+      ariaModalClose: 'بستن پنجره',
       heroBadge: 'نسخه اولیه MVP · دسترسی رایگان به دموها',
       heroTitle: 'از بهترین‌های جهان،<br />به زبان خودت یاد بگیر',
       heroSubtitle: 'آموزش‌های برتر جهان، با دوبله و زیرنویس هوش مصنوعی',
@@ -318,7 +327,7 @@
       featKicker: 'چرا O,MR؟', featTitle: 'طراحی‌شده برای یادگیری عمیق',
       featDesc: 'همه ابزارهایی که برای درک سریع مفاهیم فنی و تمرین عملی نیاز دارید در یک محیط سبک.',
       priceKicker: 'تعرفه‌های شفاف', priceTitle: 'طرح مناسب خودتان را انتخاب کنید',
-      priceDesc: 'در فاز اول، دموها و نمونه‌درس‌ها کاملاً رایگان است. پرداخت اعتباری و خرید تک‌دوره در فاز دوم فعال می‌شود.',
+      priceDesc: 'در فاز اول، دموها و نمونه‌درس‌ها کاملاً رایگان است. پرداخت اعتباری و خرید تک‌دوره با کیف‌پول در فاز دوم فعال می‌شود.',
       billMonthly: 'ماهانه', billAnnual: 'سالانه', billDiscount: '۲۰٪ تخفیف',
       testKicker: 'نظر یادگیرندگان اولیه', testTitle: 'تجربه کاربران نسخه آزمایشی',
       faqKicker: 'پاسخ به سوالات رایج', faqTitle: 'سوالات متداول',
@@ -338,8 +347,17 @@
       toastStub: 'به‌زودی راه‌اندازی می‌شود!'
     },
     en: {
+      docTitle: "O,MR — Learn from the World's Best, in Your Language",
       navCourses: 'Courses', navDubbing: 'AI Dubbing', navRoadmaps: 'Roadmaps',
       navPricing: 'Pricing', navFaq: 'FAQ', navCta: 'Start Learning',
+      ariaLangToggle: 'Switch language to Persian',
+      ariaThemeToLight: 'Switch to light theme', ariaThemeToDark: 'Switch to dark theme',
+      ariaMenuOpen: 'Open menu', ariaMenuClose: 'Close menu',
+      ariaPlayPause: 'Play or pause preview',
+      ariaSeekBar: 'Preview playback timeline',
+      ariaSearch: 'Search courses',
+      ariaBilling: 'Toggle annual billing',
+      ariaModalClose: 'Close modal',
       heroBadge: 'MVP Early Access · Free Demo Previews',
       heroTitle: "Learn from the World's Best,<br />in Your Language",
       heroSubtitle: 'آموزش‌های برتر جهان، با دوبله و زیرنویس هوش مصنوعی',
@@ -400,7 +418,92 @@
   const html = document.documentElement;
   const $ = (id) => document.getElementById(id);
 
-  // Toast helper
+  // Hero Media Pipeline (idempotent single-shot .jpg -> .png fallback + CSS fallback)
+  const heroSectionEl = document.querySelector('.hero');
+  const heroEarthEl = $('heroEarth');
+  const heroMediaEls = Array.from(document.querySelectorAll('.hero-media'));
+  let heroInView = true;
+
+  function getActiveHeroMedia() {
+    return heroMediaEls.find((el) => el.dataset.themeMedia === theme) || null;
+  }
+
+  function updateHeroParallax() {
+    const active = getActiveHeroMedia();
+    if (!active) return;
+
+    if (prefersReducedMotion || !heroInView) {
+      if (prefersReducedMotion) active.style.setProperty('--hero-parallax', '0px');
+      return;
+    }
+
+    const scrollTop = window.scrollY;
+    const shift = Math.min(96, Math.round(scrollTop * 0.14));
+    active.style.setProperty('--hero-parallax', `${shift}px`);
+  }
+
+  function syncHeroMediaState() {
+    if (!heroEarthEl) return;
+    const active = getActiveHeroMedia();
+
+    heroMediaEls.forEach((el) => {
+      if (el !== active) {
+        el.style.setProperty('--hero-parallax', '0px');
+      }
+    });
+
+    const showFallback = !active || active.dataset.loadFailed === 'true';
+    heroEarthEl.classList.toggle('is-fallback', showFallback);
+    updateHeroParallax();
+  }
+
+  function handleHeroMediaLoad(img) {
+    delete img.dataset.loadFailed;
+    img.dataset.loaded = 'true';
+    syncHeroMediaState();
+  }
+
+  function handleHeroMediaError(img) {
+    const fallbackSrc = img.dataset.fallbackSrc;
+    if (fallbackSrc && img.dataset.fallbackApplied !== 'true') {
+      img.dataset.fallbackApplied = 'true';
+      img.src = fallbackSrc;
+      return;
+    }
+    delete img.dataset.loaded;
+    img.dataset.loadFailed = 'true';
+    syncHeroMediaState();
+  }
+
+  function initHeroMedia() {
+    heroMediaEls.forEach((img) => {
+      if (img.dataset.mediaBound === 'true') return;
+      img.dataset.mediaBound = 'true';
+
+      img.addEventListener('load', () => handleHeroMediaLoad(img));
+      img.addEventListener('error', () => handleHeroMediaError(img));
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) handleHeroMediaLoad(img);
+        else handleHeroMediaError(img);
+      }
+    });
+
+    if (heroSectionEl && 'IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          heroInView = entries[0].isIntersecting;
+          if (heroInView) updateHeroParallax();
+        },
+        { threshold: 0 }
+      );
+      heroObserver.observe(heroSectionEl);
+    }
+
+    syncHeroMediaState();
+  }
+
+  // Toast Helper
   function showToast(message) {
     const container = $('toastContainer');
     const el = document.createElement('div');
@@ -414,6 +517,7 @@
     }, 3200);
   }
 
+<<<<<<< HEAD
   // One-time .jpg -> .png fallback for Hero backdrop images
   function wireHeroMediaFallback() {
     document.querySelectorAll('.hero-media').forEach((img) => {
@@ -430,11 +534,19 @@
     });
   }
 
+=======
+>>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
   // Theme
   function applyTheme(next) {
     theme = next;
     html.setAttribute('data-theme', theme);
     localStorage.setItem('omr_theme', theme);
+<<<<<<< HEAD
+=======
+    const dict = UI_TEXT[lang];
+    $('themeToggle').setAttribute('aria-label', theme === 'dark' ? dict.ariaThemeToLight : dict.ariaThemeToDark);
+    syncHeroMediaState();
+>>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
   }
 
   // Render Functions
@@ -445,6 +557,14 @@
         <div class="metric-label">${m.label[lang]}</div>
       </div>
     `).join('');
+  }
+
+  function getActiveTranscriptIndex() {
+    let idx = 0;
+    for (let i = 0; i < TRANSCRIPT.length; i++) {
+      if (simTime >= TRANSCRIPT[i].time) idx = i;
+    }
+    return idx;
   }
 
   function renderTranscript() {
@@ -463,14 +583,6 @@
         updatePlayerUI();
       });
     });
-  }
-
-  function getActiveTranscriptIndex() {
-    let idx = 0;
-    for (let i = 0; i < TRANSCRIPT.length; i++) {
-      if (simTime >= TRANSCRIPT[i].time) idx = i;
-    }
-    return idx;
   }
 
   function updatePlayerUI() {
@@ -500,6 +612,7 @@
 
     const pct = Math.min(100, (simTime / TOTAL_SEC) * 100);
     $('playerProgress').style.width = `${pct}%`;
+    $('playerTrack').setAttribute('aria-valuenow', String(simTime));
     const fmt = (s) => `00:${String(Math.floor(s)).padStart(2, '0')}`;
     $('playerTime').textContent = `${fmt(simTime)} / 00:${TOTAL_SEC}`;
 
@@ -568,9 +681,9 @@
           <p class="course-desc">${c.desc[lang]}</p>
           <div class="course-meta">
             <span>${c.level[lang]}</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>${c.duration[lang]}</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>${c.lessons[lang]}</span>
           </div>
           <div class="course-footer">
@@ -590,7 +703,7 @@
 
   function renderRoadmaps() {
     $('roadmapsGrid').innerHTML = ROADMAPS.map((r) => `
-      <div class="roadmap-card reveal is-visible">
+      <div class="roadmap-card">
         <div class="roadmap-header">
           <h3 class="roadmap-title">${r.title[lang]}</h3>
           <span class="roadmap-duration">${r.duration[lang]}</span>
@@ -639,7 +752,7 @@
       <article class="testimonial-card">
         <p class="testimonial-quote">${t.quote[lang]}</p>
         <div class="testimonial-author">
-          <span class="avatar-badge" aria-hidden="true">${t.initials}</span>
+          <span class="avatar-badge" aria-hidden="true">${t.initials[lang]}</span>
           <div>
             <div class="author-name">${t.name[lang]}</div>
             <div class="author-role">${t.role[lang]}</div>
@@ -677,6 +790,8 @@
     localStorage.setItem('omr_lang', lang);
 
     const dict = UI_TEXT[lang];
+    document.title = dict.docTitle;
+
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
       if (dict[key]) {
@@ -689,6 +804,15 @@
       const key = el.dataset.i18nPlaceholder;
       if (dict[key]) el.placeholder = dict[key];
     });
+
+    $('langToggle').setAttribute('aria-label', dict.ariaLangToggle);
+    $('themeToggle').setAttribute('aria-label', theme === 'dark' ? dict.ariaThemeToLight : dict.ariaThemeToDark);
+    $('mobileMenuBtn').setAttribute('aria-label', $('mobileDrawer').hidden ? dict.ariaMenuOpen : dict.ariaMenuClose);
+    $('simPlayBtn').setAttribute('aria-label', dict.ariaPlayPause);
+    $('playerTrack').setAttribute('aria-label', dict.ariaSeekBar);
+    $('courseSearch').setAttribute('aria-label', dict.ariaSearch);
+    $('billingSwitch').setAttribute('aria-label', dict.ariaBilling);
+    $('modalCloseBtn').setAttribute('aria-label', dict.ariaModalClose);
 
     document.querySelectorAll('.lang-opt').forEach((opt) => {
       opt.classList.toggle('active', opt.dataset.lang === lang);
@@ -706,8 +830,11 @@
     renderFAQ();
   }
 
-  // Modal
+  // Accessible Reusable Modal
+  let lastFocusedEl = null;
+
   function openModal({ category, title, desc, subFa, subEn, meta }) {
+    lastFocusedEl = document.activeElement;
     $('modalCategory').textContent = category;
     $('modalTitle').textContent = title;
     $('modalDesc').textContent = desc;
@@ -737,12 +864,18 @@
       desc: dict.demoDesc,
       subFa: TRANSCRIPT[0].fa,
       subEn: TRANSCRIPT[0].en,
-      meta: lang === 'fa' ? ['دوبله فارسی', 'زیرنویس دوزبانه', 'پخش سبک'] : ['AI Dub (FA)', 'Dual Subtitles', 'Lightweight Player']
+      meta: lang === 'fa'
+        ? ['دوبله فارسی', 'زیرنویس دوزبانه', 'پخش سبک']
+        : ['AI Dub (FA)', 'Dual Subtitles', 'Lightweight Player']
     });
   }
 
   function closeModal() {
     $('previewModal').hidden = true;
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   // Fetch courses.json with embedded fallback
@@ -758,18 +891,36 @@
         }
       }
     } catch {
-      // Fallback array is already active (e.g. when opened via file://)
+      // Embedded fallback array remains active (e.g. local file:// access)
     }
   }
 
+<<<<<<< HEAD
   // Scroll Progress & Hero Media Parallax
   function setupScrollEffects() {
     let ticking = false;
     const progressEl = $('scrollProgress');
+=======
+  // Scroll Progress, Active Hero Parallax & Scroll Reveals
+  function setupScrollEffects() {
+    let ticking = false;
+    const progressEl = $('scrollProgress');
+
+    const updateScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressEl.style.width = `${pct}%`;
+
+      updateHeroParallax();
+      ticking = false;
+    };
+>>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
 
     window.addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
+<<<<<<< HEAD
       window.requestAnimationFrame(() => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -784,7 +935,12 @@
         }
         ticking = false;
       });
+=======
+      window.requestAnimationFrame(updateScroll);
+>>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
     }, { passive: true });
+
+    updateScroll();
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -813,11 +969,13 @@
       const isOpen = !drawer.hidden;
       drawer.hidden = isOpen;
       menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? UI_TEXT[lang].ariaMenuOpen : UI_TEXT[lang].ariaMenuClose);
     });
     drawer.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => {
         drawer.hidden = true;
         menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', UI_TEXT[lang].ariaMenuOpen);
       });
     });
 
@@ -846,13 +1004,25 @@
       });
     });
 
-    // Simulated Player
+    // Simulated Player + RTL-aware Seeking
     $('simPlayBtn').addEventListener('click', togglePlayback);
     $('playerTrack').addEventListener('click', (e) => {
       const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const rawRatio = html.dir === 'rtl'
+        ? (rect.right - e.clientX) / rect.width
+        : (e.clientX - rect.left) / rect.width;
+      const ratio = Math.max(0, Math.min(1, rawRatio));
       simTime = Math.round(ratio * TOTAL_SEC);
       updatePlayerUI();
+    });
+    $('playerTrack').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = html.dir === 'rtl' ? -1 : 1;
+        const delta = e.key === 'ArrowRight' ? 2 * dir : -2 * dir;
+        simTime = Math.max(0, Math.min(TOTAL_SEC, simTime + delta));
+        updatePlayerUI();
+      }
     });
 
     // Course Search
@@ -907,7 +1077,11 @@
   }
 
   // Initialize
+<<<<<<< HEAD
   wireHeroMediaFallback();
+=======
+  initHeroMedia();
+>>>>>>> 1cea7c279eac22e0f72e157f1f17f714a113e2cb
   applyTheme(theme);
   applyLanguage(lang);
   bindEvents();
