@@ -414,37 +414,173 @@
     }, 3200);
   }
 
-  // Earth Horizon JPG -> PNG -> CSS Fallback
-  function wireEarthImage(imgEl, basePath) {
-    let triedPng = false;
-    imgEl.addEventListener('error', () => {
-      if (!triedPng) {
-        triedPng = true;
-        imgEl.src = `${basePath}.png`;
-      } else {
-        imgEl.style.display = 'none';
-        const activeImg = theme === 'dark' ? $('earthDarkImg') : $('earthLightImg');
-        if (imgEl === activeImg) {
-          $('earthStage').classList.add('use-fallback');
-        }
-      }
-    });
-    imgEl.addEventListener('load', () => {
-      const activeImg = theme === 'dark' ? $('earthDarkImg') : $('earthLightImg');
-      if (imgEl === activeImg) {
-        $('earthStage').classList.remove('use-fallback');
-      }
-    });
+  // Canvas Earth Horizon Renderer
+  const earthCanvas = $('earthCanvas');
+  const earthCtx = earthCanvas ? earthCanvas.getContext('2d') : null;
+  let earthWidth = 0;
+  let earthHeight = 0;
+  let earthAnimId = null;
+
+  // Deterministic procedural city-light nodes
+  const CITY_NODES = Array.from({ length: 130 }, (_, i) => {
+    const s1 = Math.sin(i * 12.9898) * 43758.5453;
+    const s2 = Math.sin(i * 78.233) * 43758.5453;
+    const r1 = s1 - Math.floor(s1);
+    const r2 = s2 - Math.floor(s2);
+    return {
+      angleOffset: (r1 - 0.5) * 1.15,
+      depth: 0.015 + r2 * 0.22,
+      size: 0.9 + (i % 3) * 0.55,
+      phase: r1 * Math.PI * 2,
+      speed: 0.8 + r2 * 1.4
+    };
+  });
+
+  function resizeEarthCanvas() {
+    if (!earthCanvas || !earthCtx) return;
+    const rect = earthCanvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    earthWidth = Math.max(320, rect.width);
+    earthHeight = Math.max(320, rect.height);
+    earthCanvas.width = Math.round(earthWidth * dpr);
+    earthCanvas.height = Math.round(earthHeight * dpr);
+    earthCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function updateEarthFallbackState() {
-    const activeImg = theme === 'dark' ? $('earthDarkImg') : $('earthLightImg');
-    const stage = $('earthStage');
-    if (activeImg.style.display === 'none' || (activeImg.complete && activeImg.naturalWidth === 0)) {
-      stage.classList.add('use-fallback');
+  function drawEarthFrame(timeSec) {
+    if (!earthCtx || !earthWidth || !earthHeight) return;
+    const ctx = earthCtx;
+    const w = earthWidth;
+    const h = earthHeight;
+    const isDark = theme === 'dark';
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Sphere geometry anchored at bottom center
+    const R = Math.max(w * 0.72, 520);
+    const cx = w * 0.5;
+    const topY = h - Math.min(h * 0.34, 300);
+    const cy = topY + R;
+
+    // 1. Outer atmospheric aura
+    const auraGrad = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R + 120);
+    if (isDark) {
+      auraGrad.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+      auraGrad.addColorStop(0.28, 'rgba(14, 165, 233, 0.16)');
+      auraGrad.addColorStop(0.55, 'rgba(16, 185, 129, 0.08)');
+      auraGrad.addColorStop(1, 'rgba(5, 7, 11, 0)');
     } else {
-      stage.classList.remove('use-fallback');
+      auraGrad.addColorStop(0, 'rgba(15, 23, 42, 0.14)');
+      auraGrad.addColorStop(0.4, 'rgba(100, 116, 139, 0.06)');
+      auraGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
     }
+    ctx.fillStyle = auraGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + 120, Math.PI * 1.12, Math.PI * 1.88);
+    ctx.fill();
+
+    // 2. Two delicate orbital arc lines sweeping above the horizon
+    const pulse = prefersReducedMotion ? 0 : Math.sin(timeSec * 0.8) * 0.06;
+    const orbits = [
+      { rx: R * 1.04, ry: R * 0.92, rot: -0.06, alpha: isDark ? 0.22 + pulse : 0.14 },
+      { rx: R * 1.08, ry: R * 0.95, rot: 0.07, alpha: isDark ? 0.14 - pulse * 0.5 : 0.09 }
+    ];
+    orbits.forEach((orb) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(orb.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, orb.rx, orb.ry, 0, Math.PI * 1.16, Math.PI * 1.84);
+      ctx.strokeStyle = isDark
+        ? `rgba(56, 189, 248, ${orb.alpha})`
+        : `rgba(55, 65, 81, ${orb.alpha})`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // 3. Curved Earth sphere body
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+
+    const sphereGrad = ctx.createRadialGradient(cx, topY + 24, 10, cx, cy, R * 1.02);
+    if (isDark) {
+      sphereGrad.addColorStop(0, '#0E1C30');
+      sphereGrad.addColorStop(0.22, '#070D17');
+      sphereGrad.addColorStop(0.65, '#04070C');
+      sphereGrad.addColorStop(1, '#030508');
+    } else {
+      sphereGrad.addColorStop(0, '#374151');
+      sphereGrad.addColorStop(0.24, '#1F2937');
+      sphereGrad.addColorStop(0.6, '#111827');
+      sphereGrad.addColorStop(1, '#0A0A0A');
+    }
+    ctx.fillStyle = sphereGrad;
+    ctx.fill();
+
+    // 4. Procedural city-light nodes clipped inside the sphere
+    ctx.clip();
+    CITY_NODES.forEach((node) => {
+      const angle = -Math.PI / 2 + node.angleOffset;
+      const dist = R * (1 - node.depth);
+      const nx = cx + Math.cos(angle) * dist;
+      const ny = cy + Math.sin(angle) * dist;
+      if (ny < topY - 4 || ny > h) return;
+
+      const twinkle = prefersReducedMotion
+        ? 0.75
+        : 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * node.speed + node.phase));
+      const fadeY = Math.max(0, 1 - (ny - topY) / (h - topY + 20));
+      const alpha = twinkle * fadeY * (isDark ? 0.85 : 0.65);
+
+      ctx.beginPath();
+      ctx.arc(nx, ny, node.size, 0, Math.PI * 2);
+      ctx.fillStyle = isDark
+        ? `rgba(125, 211, 252, ${alpha})`
+        : `rgba(243, 244, 246, ${alpha})`;
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // 5. Crisp luminous atmospheric rim highlight along the horizon arc
+    ctx.save();
+    const rimGrad = ctx.createLinearGradient(cx - w * 0.45, topY, cx + w * 0.45, topY);
+    if (isDark) {
+      rimGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+      rimGrad.addColorStop(0.25, 'rgba(56, 189, 248, 0.75)');
+      rimGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.85)');
+      rimGrad.addColorStop(0.75, 'rgba(56, 189, 248, 0.75)');
+      rimGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    } else {
+      rimGrad.addColorStop(0, 'rgba(156, 163, 175, 0)');
+      rimGrad.addColorStop(0.3, 'rgba(209, 213, 219, 0.65)');
+      rimGrad.addColorStop(0.5, 'rgba(229, 231, 235, 0.85)');
+      rimGrad.addColorStop(0.7, 'rgba(209, 213, 219, 0.65)');
+      rimGrad.addColorStop(1, 'rgba(156, 163, 175, 0)');
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, Math.PI * 1.15, Math.PI * 1.85);
+    ctx.strokeStyle = rimGrad;
+    ctx.lineWidth = isDark ? 2.2 : 1.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function startEarthLoop() {
+    if (earthAnimId) cancelAnimationFrame(earthAnimId);
+    if (prefersReducedMotion) {
+      drawEarthFrame(0);
+      return;
+    }
+    const tick = (now) => {
+      drawEarthFrame(now * 0.001);
+      earthAnimId = requestAnimationFrame(tick);
+    };
+    earthAnimId = requestAnimationFrame(tick);
   }
 
   // Theme
@@ -452,7 +588,7 @@
     theme = next;
     html.setAttribute('data-theme', theme);
     localStorage.setItem('omr_theme', theme);
-    updateEarthFallbackState();
+    drawEarthFrame(performance.now() * 0.001);
   }
 
   // Render Functions
@@ -923,11 +1059,15 @@
   }
 
   // Initialize
-  wireEarthImage($('earthDarkImg'), 'assets/earth-dark');
-  wireEarthImage($('earthLightImg'), 'assets/earth-light');
+  resizeEarthCanvas();
+  window.addEventListener('resize', () => {
+    resizeEarthCanvas();
+    drawEarthFrame(performance.now() * 0.001);
+  });
   applyTheme(theme);
   applyLanguage(lang);
   bindEvents();
   setupScrollEffects();
   loadCourses();
+  startEarthLoop();
 })();

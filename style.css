@@ -416,93 +416,33 @@ html[data-theme="light"] .icon-sun { color: #0A0A0A; }
   background: var(--surface);
 }
 
-/* Earth Horizon Stage */
+/* Earth Horizon Canvas */
 .earth-stage {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
   will-change: transform;
 }
 
-.earth-atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: var(--earth-fade-top);
-  pointer-events: none;
+.earth-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .earth-bottom-fade {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 28%;
-  z-index: 3;
+  height: 18%;
+  z-index: 2;
   background: var(--earth-fade-bottom);
   pointer-events: none;
-}
-
-.earth-img {
-  width: 100%;
-  min-width: 820px;
-  max-width: 1800px;
-  height: auto;
-  object-fit: cover;
-  object-position: bottom center;
-  display: none;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 0.45) 35%, #000 60%);
-  mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 0.45) 35%, #000 60%);
-}
-
-html[data-theme="dark"] .earth-dark {
-  display: block;
-  opacity: 1;
-  mix-blend-mode: screen;
-}
-
-html[data-theme="light"] .earth-light {
-  display: block;
-  opacity: 1;
-  mix-blend-mode: multiply;
-}
-
-/* CSS Planetary Horizon Fallback when assets/earth-* genuinely fail to load */
-.earth-css-fallback {
-  display: none;
-  position: relative;
-  width: 150%;
-  min-width: 900px;
-  aspect-ratio: 2.2 / 1;
-  margin-bottom: -18%;
-  border-radius: 50% 50% 0 0;
-}
-
-.earth-stage.use-fallback .earth-img {
-  display: none !important;
-}
-
-.earth-stage.use-fallback .earth-css-fallback {
-  display: block;
-}
-
-html[data-theme="dark"] .earth-stage.use-fallback .earth-css-fallback {
-  background: radial-gradient(circle at 50% 6%, rgba(56, 189, 248, 0.36) 0%, rgba(16, 185, 129, 0.14) 10%, #060a12 24%, #05070B 55%);
-  box-shadow: 0 -24px 90px rgba(56, 189, 248, 0.28), inset 0 4px 28px rgba(125, 211, 252, 0.45);
-  border-top: 1.5px solid rgba(125, 211, 252, 0.65);
-}
-
-html[data-theme="light"] .earth-stage.use-fallback .earth-css-fallback {
-  background: radial-gradient(circle at 50% 6%, #4b5563 0%, #1f2937 14%, #0a0a0a 38%);
-  box-shadow: 0 -18px 60px rgba(15, 23, 42, 0.16), inset 0 3px 16px rgba(255, 255, 255, 0.32);
-  border-top: 1.5px solid rgba(10, 10, 10, 0.35);
 }
 
 /* Generic Sections */
