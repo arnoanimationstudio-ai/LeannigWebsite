@@ -54,13 +54,13 @@
     <div class="nav-inner container">
       <a href="#top" class="brand" aria-label="O,MR Home">
         <svg class="brand-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8" />
-          <ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-32 14 14)" stroke="url(#omrOrbit)" stroke-width="1.8" />
-          <circle cx="14" cy="14" r="2.2" fill="url(#omrOrbit)" />
+          <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.75" />
+          <ellipse cx="14" cy="14" rx="12.2" ry="4.4" transform="rotate(-32 14 14)" stroke="url(#omrOrbit)" stroke-width="1.85" />
+          <circle cx="14" cy="14" r="1.9" fill="url(#omrOrbit)" />
           <defs>
             <linearGradient id="omrOrbit" x1="2" y1="6" x2="26" y2="22" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38BDF8" />
-              <stop offset="1" stop-color="#10B981" />
+              <stop class="grad-stop-a" stop-color="#38BDF8" />
+              <stop class="grad-stop-b" offset="1" stop-color="#10B981" />
             </linearGradient>
           </defs>
         </svg>
@@ -77,27 +77,27 @@
 
       <div class="nav-actions">
         <!-- Language Toggle -->
-        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="تغییر زبان به انگلیسی">
           <span class="lang-opt" data-lang="fa">FA</span>
-          <span class="lang-sep">|</span>
+          <span class="lang-sep" aria-hidden="true">|</span>
           <span class="lang-opt" data-lang="en">EN</span>
         </button>
 
         <!-- Theme Toggle Pill -->
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته به روشن" title="Toggle theme">
           <span class="theme-thumb" aria-hidden="true"></span>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2.5v2M12 19.5v2M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M2.5 12h2M19.5 12h2M6.7 17.3l-1.42 1.42M18.72 5.28l-1.42 1.42"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
         <a href="#waitlist" class="btn btn-primary btn-sm nav-cta" data-i18n="navCta">شروع یادگیری</a>
 
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileDrawer">
           <span></span>
           <span></span>
           <span></span>
@@ -122,6 +122,7 @@
     <!-- 2. Iconic Full-Viewport Hero -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
+
       <div class="hero-content container">
         <div class="hero-badge">
           <span class="badge-dot" aria-hidden="true"></span>
@@ -148,15 +149,15 @@
         </div>
       </div>
 
-      <!-- Hero Backdrop Media -->
-      <div class="hero-earth" aria-hidden="true">
-        <img src="assets/earth-dark.jpg" alt="" class="hero-media earth-dark" />
-        <img src="assets/blackhole-light.jpg" alt="" class="hero-media blackhole-light" />
+      <!-- Single Earth Horizon Image -->
+      <div class="hero-earth" id="earthStage" aria-hidden="true">
+        <img src="assets/earth.jpg" alt="" class="earth-img" decoding="async" />
+        <div class="earth-bottom-fade"></div>
       </div>
     </section>
 
     <!-- 3. Key Metrics Strip -->
-    <section class="metrics section-alt">
+    <section class="metrics section-alt" aria-label="Platform metrics">
       <div class="container">
         <div class="metrics-grid" id="metricsGrid">
           <!-- Rendered dynamically by app.js -->
@@ -188,13 +189,14 @@
                   <span class="live-dot" aria-hidden="true"></span>
                   <span data-i18n="playerLesson">درس ۰۴ · شبکه‌های عصبی</span>
                 </span>
-                <span class="player-mode-badge" id="playerModeBadge">Dual Subtitles</span>
+                <span class="player-mode-badge" id="playerModeBadge">زیرنویس دوزبانه</span>
               </div>
 
               <div class="waveform" id="waveform" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span><span></span>
                 <span></span><span></span><span></span><span></span><span></span><span></span>
                 <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
               </div>
 
               <div class="subtitle-overlay" id="subtitleOverlay">
@@ -204,12 +206,12 @@
             </div>
 
             <div class="player-controls">
-              <button type="button" class="play-btn" id="simPlayBtn" aria-label="Play or pause preview">
+              <button type="button" class="play-btn" id="simPlayBtn" aria-label="پخش یا توقف پیش‌نمایش">
                 <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
                 <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
               </button>
               <div class="progress-wrap">
-                <div class="progress-track" id="playerTrack">
+                <div class="progress-track" id="playerTrack" role="slider" tabindex="0" aria-label="نوار زمان پیش‌نمایش" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
                   <div class="progress-fill" id="playerProgress"></div>
                 </div>
               </div>
@@ -271,7 +273,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="search" id="courseSearch" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در دوره‌ها..." aria-label="Search courses" />
+            <input type="search" id="courseSearch" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در دوره‌ها..." aria-label="جستجو در دوره‌ها" />
           </div>
         </div>
 
@@ -316,12 +318,12 @@
         <div class="section-header reveal">
           <span class="section-kicker" data-i18n="priceKicker">تعرفه‌های شفاف</span>
           <h2 class="section-title" data-i18n="priceTitle">طرح مناسب خودتان را انتخاب کنید</h2>
-          <p class="section-desc" data-i18n="priceDesc">در فاز اول، دموها و نمونه‌درس‌ها کاملاً رایگان است. پرداخت اعتباری و خرید تک‌دوره در فاز دوم فعال می‌شود.</p>
+          <p class="section-desc" data-i18n="priceDesc">در فاز اول، دموها و نمونه‌درس‌ها کاملاً رایگان است. پرداخت اعتباری و خرید تک‌دوره با کیف‌پول در فاز دوم فعال می‌شود.</p>
         </div>
 
         <div class="billing-toggle reveal">
           <span class="bill-label" data-bill="monthly" data-i18n="billMonthly">ماهانه</span>
-          <button type="button" class="switch-btn" id="billingSwitch" role="switch" aria-checked="false" aria-label="Toggle annual billing">
+          <button type="button" class="switch-btn" id="billingSwitch" role="switch" aria-checked="false" aria-label="تغییر به پرداخت سالانه">
             <span class="switch-thumb"></span>
           </button>
           <span class="bill-label" data-bill="annual">
@@ -392,15 +394,15 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a href="#top" class="brand">
+        <a href="#top" class="brand" aria-label="O,MR Home">
           <svg class="brand-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8" />
-            <ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-32 14 14)" stroke="url(#omrOrbitFooter)" stroke-width="1.8" />
-            <circle cx="14" cy="14" r="2.2" fill="url(#omrOrbitFooter)" />
+            <circle cx="14" cy="14" r="9" stroke="currentColor" stroke-width="1.75" />
+            <ellipse cx="14" cy="14" rx="12.2" ry="4.4" transform="rotate(-32 14 14)" stroke="url(#omrOrbitFooter)" stroke-width="1.85" />
+            <circle cx="14" cy="14" r="1.9" fill="url(#omrOrbitFooter)" />
             <defs>
               <linearGradient id="omrOrbitFooter" x1="2" y1="6" x2="26" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38BDF8" />
-                <stop offset="1" stop-color="#10B981" />
+                <stop class="grad-stop-a" stop-color="#38BDF8" />
+                <stop class="grad-stop-b" offset="1" stop-color="#10B981" />
               </linearGradient>
             </defs>
           </svg>
@@ -432,7 +434,7 @@
   <!-- Reusable Accessible Preview Modal -->
   <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-panel">
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="بستن پنجره">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
